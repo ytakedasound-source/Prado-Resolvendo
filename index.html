@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prado Resolve — Serviços de Prado Ferreira</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#"><span>PR</span> Prado Resolve</a>
+    <nav>
+      <a href="#categorias">Categorias</a>
+      <a href="#profissionais">Profissionais</a>
+      <a href="#como-funciona">Como funciona</a>
+      <button class="btn ghost" onclick="openModal('login')">Entrar</button>
+      <button class="btn" onclick="openModal('cadastro')">Cadastrar</button>
+    </nav>
+    <button class="menu" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill">📍 Prado Ferreira — PR</div>
+      <h1>Encontre quem resolve.<br><span>Resolva mais rápido.</span></h1>
+      <p class="lead">Profissionais e serviços da sua cidade em um só lugar. Pesquise, peça orçamento e fale pelo WhatsApp.</p>
+      <div class="search">
+        <input id="searchInput" placeholder="O que você precisa? Ex.: eletricista, manicure..." oninput="filterPros()">
+        <select id="catFilter" onchange="filterPros()"><option value="">Todas as categorias</option></select>
+        <button onclick="scrollToPros()">Buscar</button>
+      </div>
+      <div class="quick"><span>Mais procurados:</span> Eletricista · Encanador · Diarista · Mecânico</div>
+    </div>
+    <div class="hero-card">
+      <div class="mini-top">PRADO RESOLVE</div>
+      <div class="hero-icon">✓</div>
+      <h3>Precisa de um serviço?</h3>
+      <p>Explique o que precisa e encontre profissionais próximos.</p>
+      <button class="btn full" onclick="openModal('orcamento')">Pedir orçamento grátis</button>
+    </div>
+  </div>
+</section>
+
+<section id="categorias" class="section">
+  <div class="wrap">
+    <div class="section-head"><div><small>ENCONTRE POR CATEGORIA</small><h2>O que você precisa?</h2></div></div>
+    <div id="categories" class="cat-grid"></div>
+  </div>
+</section>
+
+<section id="profissionais" class="section alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div><small>PROFISSIONAIS</small><h2>Quem pode resolver</h2></div>
+      <button class="btn ghost" onclick="resetFilters()">Ver todos</button>
+    </div>
+    <div id="pros" class="pro-grid"></div>
+    <div id="empty" class="empty hidden">Nenhum profissional encontrado. Tente outra busca.</div>
+  </div>
+</section>
+
+<section id="como-funciona" class="section">
+  <div class="wrap">
+    <div class="section-head"><div><small>SIMPLES E RÁPIDO</small><h2>Como funciona?</h2></div></div>
+    <div class="steps">
+      <div><b>01</b><h3>Pesquise</h3><p>Encontre o serviço que você precisa em Prado Ferreira.</p></div>
+      <div><b>02</b><h3>Peça orçamento</h3><p>Conte o que precisa e envie fotos, se quiser.</p></div>
+      <div><b>03</b><h3>Converse</h3><p>Fale diretamente com o profissional pelo WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div><small>É PROFISSIONAL?</small><h2>Coloque seu serviço no Prado Resolve.</h2><p>Crie seu perfil e seja encontrado por clientes da cidade.</p></div>
+    <button class="btn light" onclick="openModal('cadastro')">Quero cadastrar meu serviço →</button>
+  </div>
+</section>
+
+<section class="section plans" id="planos">
+  <div class="wrap">
+    <div class="section-head"><div><small>PLANOS</small><h2>Escolha como aparecer</h2></div></div>
+    <div class="plan-grid">
+      <article><h3>Grátis</h3><div class="price">R$ 0 <small>/mês</small></div><p>Perfil básico para começar.</p><ul><li>Perfil público</li><li>WhatsApp</li><li>1 categoria</li></ul><button class="btn ghost" onclick="openModal('cadastro')">Começar grátis</button></article>
+      <article class="featured"><div class="tag">MAIS ESCOLHIDO</div><h3>Profissional</h3><div class="price">R$ 19,90 <small>/mês</small></div><p>Mais visibilidade para seu negócio.</p><ul><li>Perfil destacado</li><li>Mais categorias</li><li>Pedidos de orçamento</li><li>Estatísticas</li></ul><button class="btn full" onclick="openModal('cadastro')">Quero esse plano</button></article>
+      <article><h3>Premium</h3><div class="price">R$ 39,90 <small>/mês</small></div><p>Máxima exposição na cidade.</p><ul><li>Destaque máximo</li><li>Prioridade nas buscas</li><li>Estatísticas avançadas</li><li>Selo Premium</li></ul><button class="btn ghost" onclick="openModal('cadastro')">Escolher Premium</button></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><div><a class="brand" href="#"><span>PR</span> Prado Resolve</a><p>Conectando Prado Ferreira a quem resolve.</p></div><div><b>Prado Resolve V2</b><p>© 2026 · Todos os direitos reservados</p></div></div></footer>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
